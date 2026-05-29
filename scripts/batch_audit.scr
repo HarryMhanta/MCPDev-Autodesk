@@ -1,0 +1,9 @@
+; Batch layer audit template for accoreconsole.exe
+; Usage: accoreconsole.exe /i batch_audit.scr
+; Replace __DWG_PATH__ with the target drawing path before running.
+
+OPEN "__DWG_PATH__"
+-LAYER
+?
+QUIT
+Y

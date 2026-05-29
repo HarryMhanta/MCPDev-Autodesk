@@ -1,0 +1,85 @@
+{
+  "name": "AEC Layer Standard (AIA-inspired)",
+  "description": "Approved layer names and mapping rules for architectural drawings",
+  "approved_layers": [
+    "0",
+    "Defpoints",
+    "A-WALL",
+    "A-WALL-FULL",
+    "A-WALL-PART",
+    "A-DOOR",
+    "A-GLAZ",
+    "A-FLOR",
+    "A-CLNG",
+    "A-ROOF",
+    "A-STAIR",
+    "A-FURN",
+    "A-EQPM",
+    "A-AREA",
+    "A-AREA-IDEN",
+    "A-ANNO-TEXT",
+    "A-ANNO-DIMS",
+    "A-ANNO-TTLB",
+    "A-GRID",
+    "A-DETL",
+    "A-HATCH",
+    "S-COLS",
+    "S-BEAM",
+    "M-HVAC",
+    "M-PIPE",
+    "E-POWR",
+    "E-LITE",
+    "P-FIXT",
+    "C-TOPO",
+    "C-ROAD",
+    "G-ANNO-TEXT",
+    "G-ANNO-DIMS",
+    "I-FURN",
+    "I-WALL"
+  ],
+  "aliases": {
+    "WALL": "A-WALL",
+    "WALLS": "A-WALL",
+    "WALL-FULL": "A-WALL-FULL",
+    "DOOR": "A-DOOR",
+    "DOORS": "A-DOOR",
+    "WINDOW": "A-GLAZ",
+    "WINDOWS": "A-GLAZ",
+    "GLAZ": "A-GLAZ",
+    "FLOOR": "A-FLOR",
+    "FURN": "A-FURN",
+    "FURNITURE": "A-FURN",
+    "TEXT": "A-ANNO-TEXT",
+    "DIMS": "A-ANNO-DIMS",
+    "DIM": "A-ANNO-DIMS",
+    "TITLE": "A-ANNO-TTLB",
+    "TITLEBLOCK": "A-ANNO-TTLB",
+    "GRID": "A-GRID",
+    "AREA": "A-AREA",
+    "HATCH": "A-HATCH",
+    "DETAIL": "A-DETL",
+    "LAYER1": "A-ANNO-TEXT"
+  },
+  "patterns": [
+    {
+      "regex": "^A[-_]?WALL",
+      "maps_to": "A-WALL"
+    },
+    {
+      "regex": "^A[-_]?DOOR",
+      "maps_to": "A-DOOR"
+    },
+    {
+      "regex": "^A[-_]?GLAZ|^A[-_]?WIN",
+      "maps_to": "A-GLAZ"
+    },
+    {
+      "regex": "^A[-_]?ANNO[-_]?TEXT|^A[-_]?TEXT",
+      "maps_to": "A-ANNO-TEXT"
+    },
+    {
+      "regex": "^A[-_]?ANNO[-_]?DIM",
+      "maps_to": "A-ANNO-DIMS"
+    }
+  ]
+}

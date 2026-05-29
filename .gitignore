@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# AutoCAD outputs
+scripts/output/
+tests/sample_dwgs/*.dwg
+!tests/sample_dwgs/.gitkeep
+
+# Secrets & local config
+.env
+config/mcp.json
+
+# IDE
+.vs/
+.idea/

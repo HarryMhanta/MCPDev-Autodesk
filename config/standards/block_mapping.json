@@ -1,0 +1,26 @@
+{
+  "name": "AEC Block Schedule Mapping",
+  "description": "Block names and attribute field mappings for door/window schedules",
+  "default_blocks": [
+    "A-DOOR",
+    "A-GLAZ",
+    "DR-001",
+    "DR-002",
+    "WIN-001",
+    "DOOR-TAG",
+    "WINDOW-TAG"
+  ],
+  "attribute_map": {
+    "mark": ["MARK", "DOOR_MARK", "WIN_MARK", "TAG", "NUMBER"],
+    "size": ["SIZE", "WIDTH", "HEIGHT", "DIM", "RO_SIZE"],
+    "type": ["TYPE", "DOOR_TYPE", "WIN_TYPE", "STYLE"],
+    "fire_rating": ["FIRE_RATING", "FIRE", "FR", "RATING"],
+    "level": ["LEVEL", "FLOOR", "STOREY"],
+    "material": ["MATERIAL", "FRAME", "FINISH"],
+    "remarks": ["REMARKS", "COMMENT", "NOTES"]
+  },
+  "schedule_groups": {
+    "doors": ["A-DOOR", "DR-001", "DR-002", "DOOR-TAG"],
+    "windows": ["A-GLAZ", "WIN-001", "WINDOW-TAG"]
+  }
+}

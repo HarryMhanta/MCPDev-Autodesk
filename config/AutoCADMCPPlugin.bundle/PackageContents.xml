@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="AutoCADMCPPlugin"
+  Description="MCP bridge for Drawing Intake Copilot"
+  AppVersion="1.0.0"
+  Author="MCPDev"
+  ProductCode="{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}">
+  <CompanyDetails Name="MCPDev" />
+  <Components Description="AutoCAD MCP Plugin">
+    <ComponentEntry AppName="AutoCADMCPPlugin" Version="1.0.0" ModuleName="./Contents/AutoCADMCPPlugin.dll" AppDescription="MCP bridge plugin" LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>
