@@ -1,6 +1,6 @@
 {
   "name": "AEC Layer Standard (AIA-inspired)",
-  "description": "Approved layer names and mapping rules for architectural drawings",
+  "description": "Approved layer names and mapping rules for architectural and civil drawings",
   "approved_layers": [
     "0",
     "Defpoints",
@@ -25,17 +25,39 @@
     "A-HATCH",
     "S-COLS",
     "S-BEAM",
+    "S-PILE",
     "M-HVAC",
     "M-PIPE",
     "E-POWR",
     "E-LITE",
     "P-FIXT",
     "C-TOPO",
+    "C-TOPO-MESH",
+    "C-BNDY",
+    "C-SITE",
+    "C-CL",
+    "C-GRADE-CUT",
+    "C-GRADE-FILL",
+    "C-GRADE-NCHG",
     "C-ROAD",
+    "C-ANNO-IDEN",
     "G-ANNO-TEXT",
     "G-ANNO-DIMS",
     "I-FURN",
-    "I-WALL"
+    "I-WALL",
+    "TerrainMesh",
+    "Plot Boundary",
+    "MMS Table",
+    "CENTER LINE",
+    "C210X100X30X4.0 COLUMN",
+    "PILE",
+    "Cut_Volumes_3D_Significant",
+    "Cut_Volumes_3D_Moderate",
+    "Fill_Volumes_3D_Significant",
+    "Fill_Volumes_3D_Moderate",
+    "NoChange_3D",
+    "Block Boundary-12.5 MW",
+    "IDT"
   ],
   "aliases": {
     "WALL": "A-WALL",
@@ -58,7 +80,22 @@
     "AREA": "A-AREA",
     "HATCH": "A-HATCH",
     "DETAIL": "A-DETL",
-    "LAYER1": "A-ANNO-TEXT"
+    "LAYER1": "A-ANNO-TEXT",
+    "TERRAINMESH": "C-TOPO-MESH",
+    "TerrainMesh": "C-TOPO-MESH",
+    "PLOT BOUNDARY": "C-BNDY",
+    "Plot Boundary": "C-BNDY",
+    "MMS TABLE": "C-SITE",
+    "MMS Table": "C-SITE",
+    "CENTER LINE": "C-CL",
+    "COLUMN": "S-COLS",
+    "C210X100X30X4.0 COLUMN": "S-COLS",
+    "PILE": "S-PILE",
+    "CUT_VOLUMES": "C-GRADE-CUT",
+    "FILL_VOLUMES": "C-GRADE-FILL",
+    "NOCHANGE": "C-GRADE-NCHG",
+    "BLOCK BOUNDARY": "C-BNDY",
+    "IDT": "C-ANNO-IDEN"
   },
   "patterns": [
     {
@@ -80,6 +117,34 @@
     {
       "regex": "^A[-_]?ANNO[-_]?DIM",
       "maps_to": "A-ANNO-DIMS"
+    },
+    {
+      "regex": "^TerrainMesh",
+      "maps_to": "C-TOPO-MESH"
+    },
+    {
+      "regex": "^Plot Boundary",
+      "maps_to": "C-BNDY"
+    },
+    {
+      "regex": "^Cut_Volumes",
+      "maps_to": "C-GRADE-CUT"
+    },
+    {
+      "regex": "^Fill_Volumes",
+      "maps_to": "C-GRADE-FILL"
+    },
+    {
+      "regex": "^NoChange_3D",
+      "maps_to": "C-GRADE-NCHG"
+    },
+    {
+      "regex": "^Block Boundary",
+      "maps_to": "C-BNDY"
+    },
+    {
+      "regex": "COLUMN$",
+      "maps_to": "S-COLS"
     }
   ]
 }

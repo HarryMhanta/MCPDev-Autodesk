@@ -18,7 +18,12 @@ from mcp.server.fastmcp import FastMCP
 
 from autocad_client import AutoCADClient, AutoCADClientError
 from path_validation import validate_dwg_path
-from tools.audit import load_block_mapping, load_layer_standard
+from tools.audit import (
+    block_mapping_for_plugin,
+    load_block_mapping,
+    load_layer_standard,
+    standard_for_plugin,
+)
 from tools.batch import run_batch_audit
 from tools.report import audit_report_to_json, audit_report_to_markdown, build_audit_report
 
@@ -76,7 +81,7 @@ async def audit_layers(standards_path: str | None = None) -> str:
         standard = load_layer_standard(resolved)
         result = await _client.execute(
             "audit_layers",
-            {"standard": standard},
+            {"standard": standard_for_plugin(standard)},
         )
         return json.dumps(result, indent=2)
     except (AutoCADClientError, ValueError) as exc:
@@ -99,7 +104,7 @@ async def extract_block_attributes(
 
         result = await _client.execute(
             "extract_block_attributes",
-            {"block_names": names, "mapping": mapping},
+            {"block_names": names, "mapping": block_mapping_for_plugin(mapping)},
         )
         return json.dumps(result, indent=2)
     except (AutoCADClientError, ValueError) as exc:
@@ -137,7 +142,10 @@ async def export_audit_report(
         standard = load_layer_standard(resolved)
 
         summary = await _client.execute("get_drawing_summary", {})
-        layer_audit = await _client.execute("audit_layers", {"standard": standard})
+        layer_audit = await _client.execute(
+            "audit_layers",
+            {"standard": standard_for_plugin(standard)},
+        )
 
         block_schedules: list[dict[str, Any]] = []
         if include_blocks:
@@ -146,7 +154,7 @@ async def export_audit_report(
                 "extract_block_attributes",
                 {
                     "block_names": mapping.get("default_blocks", []),
-                    "mapping": mapping,
+                    "mapping": block_mapping_for_plugin(mapping),
                 },
             )
             block_schedules = block_result.get("schedules", [])

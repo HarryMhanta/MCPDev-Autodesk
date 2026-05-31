@@ -1,6 +1,6 @@
 {
   "name": "AEC Block Schedule Mapping",
-  "description": "Block names and attribute field mappings for door/window schedules",
+  "description": "Block names and attribute field mappings for architectural and civil schedules",
   "default_blocks": [
     "A-DOOR",
     "A-GLAZ",
@@ -8,19 +8,27 @@
     "DR-002",
     "WIN-001",
     "DOOR-TAG",
-    "WINDOW-TAG"
+    "WINDOW-TAG",
+    "TerrainMesh_20260416_115137",
+    "MMS Table (80.0000 x 5.0000)",
+    "C-SectionPile",
+    "IDT"
   ],
   "attribute_map": {
-    "mark": ["MARK", "DOOR_MARK", "WIN_MARK", "TAG", "NUMBER"],
-    "size": ["SIZE", "WIDTH", "HEIGHT", "DIM", "RO_SIZE"],
-    "type": ["TYPE", "DOOR_TYPE", "WIN_TYPE", "STYLE"],
+    "mark": ["MARK", "DOOR_MARK", "WIN_MARK", "TAG", "NUMBER", "ID", "PILE_ID"],
+    "size": ["SIZE", "WIDTH", "HEIGHT", "DIM", "RO_SIZE", "SECTION"],
+    "type": ["TYPE", "DOOR_TYPE", "WIN_TYPE", "STYLE", "PILE_TYPE"],
     "fire_rating": ["FIRE_RATING", "FIRE", "FR", "RATING"],
-    "level": ["LEVEL", "FLOOR", "STOREY"],
-    "material": ["MATERIAL", "FRAME", "FINISH"],
-    "remarks": ["REMARKS", "COMMENT", "NOTES"]
+    "level": ["LEVEL", "FLOOR", "STOREY", "ELEVATION"],
+    "material": ["MATERIAL", "FRAME", "FINISH", "CONCRETE"],
+    "remarks": ["REMARKS", "COMMENT", "NOTES", "DESCRIPTION"],
+    "capacity": ["CAPACITY", "MW", "POWER"]
   },
   "schedule_groups": {
     "doors": ["A-DOOR", "DR-001", "DR-002", "DOOR-TAG"],
-    "windows": ["A-GLAZ", "WIN-001", "WINDOW-TAG"]
+    "windows": ["A-GLAZ", "WIN-001", "WINDOW-TAG"],
+    "terrain": ["TerrainMesh_20260416_115137"],
+    "structural": ["C-SectionPile"],
+    "annotations": ["IDT", "MMS Table (80.0000 x 5.0000)"]
   }
 }

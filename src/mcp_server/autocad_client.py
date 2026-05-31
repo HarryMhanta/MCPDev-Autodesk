@@ -76,10 +76,10 @@ class AutoCADClient:
             raise AutoCADClientError("Not connected to AutoCAD plugin")
 
         request = {
-            "id": str(uuid.uuid4()),
-            "command": command,
-            "params": params,
-            "token": self.token,
+            "Id": str(uuid.uuid4()),
+            "Command": command,
+            "Params": params,
+            "Token": self.token,
         }
         payload = (json.dumps(request) + "\n").encode("utf-8")
         self._writer.write(payload)
@@ -89,12 +89,17 @@ class AutoCADClient:
         if not raw:
             raise ConnectionError("AutoCAD plugin closed the connection")
 
-        response = json.loads(raw.decode("utf-8"))
-        if not response.get("success"):
-            message = response.get("error") or "Unknown plugin error"
+        response = json.loads(raw.decode("utf-8-sig"))
+        success = response.get("success")
+        if success is None:
+            success = response.get("Success")
+        if not success:
+            message = response.get("error") or response.get("Error") or "Unknown plugin error"
             raise AutoCADClientError(str(message))
 
         data = response.get("data")
+        if data is None:
+            data = response.get("Data")
         if not isinstance(data, dict):
             return {"result": data}
         return data

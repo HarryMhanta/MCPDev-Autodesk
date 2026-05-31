@@ -46,6 +46,35 @@ def load_block_mapping(mapping_path: str | None = None) -> dict[str, Any]:
     return data
 
 
+def standard_for_plugin(standard: dict[str, Any]) -> dict[str, Any]:
+    """Convert snake_case standard JSON keys for the AutoCAD plugin deserializer."""
+    patterns = []
+    for entry in standard.get("patterns", []):
+        if not isinstance(entry, dict):
+            continue
+        patterns.append(
+            {
+                "Regex": entry.get("regex", ""),
+                "MapsTo": entry.get("maps_to", entry.get("mapsTo", "")),
+            }
+        )
+
+    return {
+        "Name": standard.get("name"),
+        "ApprovedLayers": standard.get("approved_layers", []),
+        "Aliases": standard.get("aliases", {}),
+        "Patterns": patterns,
+    }
+
+
+def block_mapping_for_plugin(mapping: dict[str, Any]) -> dict[str, Any]:
+    """Convert snake_case block mapping keys for the AutoCAD plugin deserializer."""
+    return {
+        "DefaultBlocks": mapping.get("default_blocks", []),
+        "AttributeMap": mapping.get("attribute_map", {}),
+    }
+
+
 def suggest_layer_mapping(layer_name: str, standard: dict[str, Any]) -> str | None:
     """Suggest a standard layer name for a non-compliant layer."""
     approved = standard.get("approved_layers", [])

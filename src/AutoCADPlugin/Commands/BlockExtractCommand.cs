@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 
@@ -128,7 +129,10 @@ internal static class BlockExtractCommand
 
     private sealed class BlockMapping
     {
+        [JsonPropertyName("default_blocks")]
         public List<string> DefaultBlocks { get; set; } = [];
+
+        [JsonPropertyName("attribute_map")]
         public Dictionary<string, List<string>> AttributeMap { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     }
 }

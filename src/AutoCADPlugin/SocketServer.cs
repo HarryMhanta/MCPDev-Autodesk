@@ -57,8 +57,9 @@ public sealed class SocketServer
     private async Task HandleClientAsync(TcpClient client, CancellationToken token)
     {
         await using var stream = client.GetStream();
-        using var reader = new StreamReader(stream, Encoding.UTF8, leaveOpen: true);
-        await using var writer = new StreamWriter(stream, Encoding.UTF8, leaveOpen: true)
+        var utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+        using var reader = new StreamReader(stream, utf8NoBom, leaveOpen: true);
+        await using var writer = new StreamWriter(stream, utf8NoBom, leaveOpen: true)
         {
             AutoFlush = true,
         };
@@ -74,7 +75,7 @@ public sealed class SocketServer
             McpRequest? request;
             try
             {
-                request = JsonSerializer.Deserialize<McpRequest>(line);
+                request = JsonSerializer.Deserialize<McpRequest>(line, McpJson.Options);
             }
             catch (JsonException)
             {
@@ -83,7 +84,7 @@ public sealed class SocketServer
                     {
                         Success = false,
                         Error = "Invalid JSON request",
-                    })
+                    }, McpJson.Options)
                 ).ConfigureAwait(false);
                 continue;
             }
@@ -95,7 +96,7 @@ public sealed class SocketServer
                     {
                         Success = false,
                         Error = "Missing command",
-                    })
+                    }, McpJson.Options)
                 ).ConfigureAwait(false);
                 continue;
             }
@@ -109,7 +110,7 @@ public sealed class SocketServer
                         Id = request.Id,
                         Success = true,
                         Data = pingData,
-                    })
+                    }, McpJson.Options)
                 ).ConfigureAwait(false);
                 continue;
             }
@@ -131,7 +132,7 @@ public sealed class SocketServer
                         Id = request.Id,
                         Success = false,
                         Error = "Command timed out waiting for AutoCAD idle cycle",
-                    })
+                    }, McpJson.Options)
                 ).ConfigureAwait(false);
             }
         }

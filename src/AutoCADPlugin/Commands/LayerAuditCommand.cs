@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
@@ -99,7 +100,10 @@ internal static class LayerAuditCommand
     private sealed class LayerStandard
     {
         public string? Name { get; set; }
+
+        [JsonPropertyName("approved_layers")]
         public List<string> ApprovedLayers { get; set; } = [];
+
         public Dictionary<string, string> Aliases { get; set; } = new(StringComparer.OrdinalIgnoreCase);
         public List<PatternRule> Patterns { get; set; } = [];
     }
@@ -107,6 +111,8 @@ internal static class LayerAuditCommand
     private sealed class PatternRule
     {
         public string Regex { get; set; } = string.Empty;
+
+        [JsonPropertyName("maps_to")]
         public string MapsTo { get; set; } = string.Empty;
     }
 }

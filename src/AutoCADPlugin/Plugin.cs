@@ -98,7 +98,7 @@ public sealed class PendingCommand
             Success = true,
             Data = data,
         };
-        _tcs.TrySetResult(JsonSerializer.Serialize(response));
+        _tcs.TrySetResult(JsonSerializer.Serialize(response, McpJson.Options));
     }
 
     public void CompleteFailure(string error)
@@ -109,7 +109,7 @@ public sealed class PendingCommand
             Success = false,
             Error = error,
         };
-        _tcs.TrySetResult(JsonSerializer.Serialize(response));
+        _tcs.TrySetResult(JsonSerializer.Serialize(response, McpJson.Options));
     }
 }
 
