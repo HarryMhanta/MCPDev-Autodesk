@@ -1,16 +1,16 @@
 {
   "mcpServers": {
     "autocad-intake-copilot": {
-      "command": "python",
+      "command": "C:\\Users\\Shamshad choudhary\\Documents\\MCPDev-Autodesk\\.venv\\Scripts\\python.exe",
       "args": [
-        "C:\\Users\\mhantah\\MCPDev\\src\\mcp_server\\server.py"
+        "C:\\Users\\Shamshad choudhary\\Documents\\MCPDev-Autodesk\\src\\mcp_server\\server.py"
       ],
       "env": {
         "AUTOCAD_MCP_HOST": "127.0.0.1",
         "AUTOCAD_MCP_PORT": "8081",
         "AUTOCAD_MCP_TOKEN": "change-me-in-production",
-        "AUTOCAD_ALLOWED_PATHS": "C:\\Users\\mhantah\\Documents;C:\\Users\\mhantah\\MCPDev",
-        "AUTOCAD_CONSOLE_PATH": "C:\\Program Files\\Autodesk\\AutoCAD 2025\\accoreconsole.exe"
+        "AUTOCAD_ALLOWED_PATHS": "C:\\Users\\Shamshad choudhary\\Documents;C:\\Users\\Shamshad choudhary\\Documents\\MCPDev-Autodesk",
+        "AUTOCAD_CONSOLE_PATH": "C:\\Program Files\\Autodesk\\AutoCAD 2027\\accoreconsole.exe"
       }
     }
   }
