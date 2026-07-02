@@ -14,6 +14,7 @@ public static class CommandDispatcher
             "audit_layers" => LayerAuditCommand.Execute(parameters),
             "extract_block_attributes" => BlockExtractCommand.Execute(parameters),
             "capture_view" => CaptureViewCommand.Execute(parameters),
+            "run_quality_checks" => QualityCheckCommand.Execute(parameters),
             _ => throw new InvalidOperationException($"Unknown command: {command}"),
         };
     }

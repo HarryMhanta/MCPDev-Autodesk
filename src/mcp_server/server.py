@@ -25,6 +25,7 @@ from tools.audit import (
     standard_for_plugin,
 )
 from tools.batch import run_batch_audit
+from tools.quality import validate_check_set
 from tools.report import audit_report_to_json, audit_report_to_markdown, build_audit_report
 
 mcp = FastMCP("autocad-intake-copilot")
@@ -172,6 +173,33 @@ async def export_audit_report(
         return audit_report_to_markdown(report)
     except (AutoCADClientError, ValueError) as exc:
         return f"Report export failed: {exc}"
+
+
+@mcp.tool()
+async def run_quality_checks(checks: list[dict]) -> str:
+    """Run a generic set of QA/QI checks against the active drawing.
+
+    Each check is a dict with:
+      id       — unique identifier string
+      name     — human-readable description
+      type     — one of: layer_naming, layer_property, block_attribute,
+                  block_presence, entity_count, drawing_property,
+                  xref_integrity, text_style
+      severity — error | warning | info  (default: error)
+      params   — dict of type-specific parameters (see tools/quality.py)
+
+    Claude formats natural-language rules into this schema automatically
+    before calling this tool.
+    """
+    try:
+        check_set = validate_check_set(checks)
+        result = await _client.execute(
+            "run_quality_checks",
+            {"checks": [c.model_dump() for c in check_set.checks]},
+        )
+        return json.dumps(result, indent=2)
+    except (AutoCADClientError, ValueError) as exc:
+        return f"Quality check failed: {exc}"
 
 
 @mcp.tool()
